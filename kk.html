@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <title>Krishna Kumar | Portfolio</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      html,
+      body {
+        scroll-behavior: smooth;
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+
+      body {
+        background-color: #081b29;
+        color: white;
+      }
+
+      header {
+        width: 100%;
+        position: fixed;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: blur(6px);
+        background: rgba(6, 18, 26, 0.45);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+      }
+
+      .container-5 {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: white;
+      }
+
+      .logo span {
+        background: white;
+        color: var(--brand-pink);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.9rem;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: opacity 0.2s;
+      }
+
+      .nav-links a:hover {
+        opacity: 0.8;
+        text-decoration: underline;
+      }
+
+      .menu-toggle {
+        display: none;
+        font-size: 1.8rem;
+        cursor: pointer;
+        color: white;
+      }
+
+      @media (max-width: 1016px) {
+        .nav-links {
+          position: absolute;
+          top: 70px;
+          right: 0;
+          background: rgba(17, 47, 67, 0.45);
+          width: 100%;
+          flex-direction: column;
+          overflow: hidden;
+          max-height: 0;
+          transition: max-height 0.3s ease;
+        }
+
+        .nav-links.open {
+          max-height: 1400px;
+        }
+
+        .nav-links a {
+          padding: 1rem;
+          border-top: 1px solid #ffffff44;
+        }
+
+        .menu-toggle {
+          display: block;
+        }
+      }
+
+      .hero {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 80px 60px;
+      }
+
+      .hero-text {
+        max-width: 50%;
+      }
+
+      .hero-text h1 {
+        font-size: 50px;
+        font-weight: 700;
+      }
+
+      .hero-text h2 {
+        font-size: 28px;
+        margin: 15px 0;
+      }
+
+      .hero-text h2 span {
+        color: #00abf0;
+      }
+
+      .hero-text p {
+        font-size: 16px;
+        color: #ccc;
+        margin-bottom: 25px;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 750px) {
+        .hero {
+          display: flex;
+          flex-direction: column-reverse;
+          margin-top: 100px;
+          margin-left: -120px;
+          /* align-items: start; */
+          justify-content: center;
+          padding: 10px 10px;
+        }
+
+        .hero-text {
+          max-width: 60%;
+          margin-left: 90px;
+        }
+      }
+
+      @media (max-width: 550px) {
+        .hero {
+          display: flex;
+          flex-direction: column-reverse;
+          margin-top: 80px;
+          /* align-items: flex-start; */
+          justify-content: center;
+          align-items: center;
+          padding: 5px;
+          /* margin-left: 5px; */
+          /* margin-right: 10px; */
+        }
+        .btn {
+          position: relative;
+          padding: 5px 8px;
+          font-size: 14px;
+          color: #00abf0;
+          background: transparent;
+          border: 2px solid #0493cb;
+          border-radius: 8px;
+          cursor: pointer;
+          overflow: hidden;
+          z-index: 1;
+          transition: color 0.3s ease-in-out;
+          margin-left: 5px;
+        }
+      }
+
+      @media (max-width: 730px) {
+        .hero-img {
+          margin-left: 70px;
+        }
+      }
+
+      @media (max-width: 550px) {
+        .hero-img {
+          margin-left: 80px;
+        }
+
+        .hero {
+          padding: 5px;
+        }
+      }
+
+      @media (max-width: 485px) {
+        .hero {
+          padding: 1px;
+        }
+      }
+
+      @media (max-width: 440px) {
+        .hero-img {
+          margin-left: 100px;
+        }
+      }
+
+      @media (max-width: 360px) {
+        .project-card {
+          background-color: #0d2a3f;
+          border-radius: 12px;
+          padding: 20px;
+          max-width: 250px;
+          box-shadow: 0 0 20px rgba(0, 188, 212, 0.15);
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hero {
+          padding: 2px;
+        }
+
+        .hero-img {
+          margin-left: 120px;
+        }
+
+        .skills {
+          padding: 40px 50px;
+        }
+      }
+
+      @media (max-width: 360px) {
+        .btn {
+          padding: 2px 2px;
+          font-size: 2px;
+          margin-right: -8px;
+        }
+      }
+      .btn {
+        position: relative;
+        padding: 10px 20px;
+        font-size: 16px;
+        color: #00abf0;
+        background: transparent;
+        border: 2px solid #0493cb;
+        border-radius: 8px;
+        cursor: pointer;
+        overflow: hidden;
+        z-index: 1;
+        transition: color 0.3s ease-in-out;
+        text-decoration: none;
+      }
+
+      .btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 0%;
+        background: #00abf0;
+        z-index: -1;
+        transition: width 0.4s ease-in-out;
+      }
+
+      .btn:hover::before {
+        width: 100%;
+      }
+
+      .btn:hover {
+        color: #111;
+      }
+
+      .btnsocial {
+        position: relative;
+        padding: 10px 20px;
+
+        color: #00abf0;
+
+        background: transparent;
+        border: 2px solid #0298d3;
+        border-radius: 8px;
+        cursor: pointer;
+        overflow: hidden;
+        z-index: 1;
+        transition: color 0.4s ease-in-out;
+      }
+
+      .btnsocial::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 0%;
+        background: #00abf0;
+        z-index: -1;
+        transition: width 0.4s ease-in-out;
+      }
+
+      .btnsocial:hover::before {
+        width: 100%;
+      }
+
+      .btnsocial:hover {
+        color: #111;
+      }
+
+      .socials {
+        display: flex;
+        gap: 15px;
+        margin-top: 30px;
+      }
+
+      .socials a {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 2px solid #00abf0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #00abf0;
+        font-size: 18px;
+        transition: 0.3s;
+        text-decoration: none;
+      }
+
+      .socials a:hover {
+        background: #00abf0;
+        color: black;
+      }
+
+      .hero-img {
+        position: relative;
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .hero-img img {
+        width: 250px;
+        height: 250px;
+        object-fit: cover;
+        border-radius: 50%;
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero-img img {
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #00abf0;
+        box-shadow: 0 0 20px #00abf0;
+        transition: 0.3s;
+      }
+
+      .circle {
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        border: 4px solid transparent;
+        border-top: 4px solid #00abf0;
+        border-right: 4px solid #00abf0;
+        border-radius: 50%;
+        animation: rotate 5s linear infinite;
+        z-index: 1;
+      }
+
+      @keyframes rotate {
+        0% {
+          transform: rotate(0deg);
+        }
+
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .about {
+        padding: 60px 10%;
+        background: #081b29;
+        color: #fff;
+      }
+
+      .about-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 50px;
+        flex-wrap: wrap;
+      }
+
+      .about-img img {
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #00abf0;
+        box-shadow: 0 0 20px #00abf0;
+        transition: 0.3s;
+      }
+
+      .about-img img:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 30px #00abf0;
+      }
+
+      .about h2 {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 50px;
+        font-weight: bold;
+        text-decoration: overline;
+      }
+
+      .about h2 span {
+        color: #00abf0;
+      }
+
+      .about-content h3 {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        color: #00abf0;
+        text-decoration: underline;
+      }
+
+      .about-content p {
+        font-size: 1rem;
+        line-height: 1.7;
+        max-width: 600px;
+      }
+
+      .skills {
+        padding: 100px 80px;
+      }
+
+      .skills-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        text-align: center;
+      }
+
+      .skill-category h3 {
+        color: #00abf0;
+        margin-bottom: 1rem;
+        font-size: 1.5rem;
+      }
+
+      .skill-category ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .skill-category ul li {
+        background: #0d2a3a;
+        margin: 0.5rem 0;
+        padding: 0.75rem;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: background-color 0.3s, transform 0.3s;
+      }
+
+      .skill-category ul li:hover {
+        background-color: #0f3b5f;
+        transform: translateX(5px);
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 40px;
+        color: #00abf0;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      .skill {
+        margin-bottom: 20px;
+      }
+
+      .skill p {
+        margin-bottom: 8px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 18px;
+      }
+
+      .skill p i {
+        font-size: 22px;
+        color: #00ffcc;
+      }
+
+      .progress-bar {
+        background: #0d2a3a;
+        border-radius: 20px;
+        overflow: hidden;
+        height: 20px;
+        width: 100%;
+        box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+      }
+
+      .skills span {
+        color: white;
+      }
+
+      .progress {
+        height: 100%;
+        text-align: right;
+        padding-right: 10px;
+        line-height: 20px;
+        color: #fff;
+        font-size: 14px;
+        font-weight: bold;
+        border-radius: 20px;
+        background: linear-gradient(90deg, #0ee0f8, #366ca6, #37a7f2);
+        box-shadow: 0 0 10px rgba(0, 255, 204, 0.6);
+      }
+
+      .animate-progress {
+        animation: grow 2s ease-in-out forwards;
+      }
+
+      @keyframes grow {
+        from {
+          width: 0;
+        }
+      }
+
+      @media (max-width: 570px) {
+        .skills {
+          padding: 100px 80px;
+        }
+      }
+
+      @media (max-width: 580px) {
+        .skills {
+          padding: 80px 60px;
+        }
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #081b29;
+        color: #f0f0f0;
+      }
+
+      #projects {
+        padding: 40px 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .projects-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+      }
+
+      .project-card {
+        background-color: #0d2a3f;
+        border-radius: 12px;
+        padding: 25px;
+        width: 300px;
+        box-shadow: 0 0 20px rgba(0, 188, 212, 0.15);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .project-card h3 {
+        font-size: 1.5rem;
+        color: #ffffff;
+        margin-bottom: 15px;
+      }
+
+      .project-card p {
+        font-size: 1rem;
+        color: #dcdcdc;
+        margin-bottom: 20px;
+      }
+
+      .project-card a {
+        color: #00bcd4;
+        text-decoration: none;
+        font-weight: bold;
+        transition: color 0.3s;
+      }
+
+      .project-card a:hover {
+        color: #a3bdec;
+        text-decoration: underline;
+      }
+
+      .project-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+      }
+
+      @media (max-width: 768px) {
+        .projects-container {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+
+      .certificate-section {
+        background-color: #081b29;
+        color: #ffffff;
+        padding: 60px 20px;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .certificates-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        justify-items: center;
+        /* Added to center cards in grid cells */
+      }
+
+      .certificate-card {
+        background-color: #0f2a3c;
+        border-left: 4px solid #00abf0;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 171, 240, 0.1);
+        text-decoration: none;
+        color: inherit;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        width: 300px; /* Fixed width */
+      }
+
+      .certificate-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 16px rgba(0, 171, 240, 0.3);
+      }
+
+      .certificate-card img {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+      }
+
+      .certificate-info {
+        padding: 20px;
+      }
+
+      .certificate-info h3 {
+        margin: 0 0 10px;
+        color: #ffffff;
+      }
+
+      .certificate-info p {
+        margin: 0 0 5px;
+        font-size: 14px;
+        color: #d0d0d0;
+      }
+
+      .certificate-info .date {
+        font-size: 13px;
+        color: #00abf0;
+      }
+
+      .services-section {
+        padding: 60px 20px;
+        color: #ffffff;
+        text-align: center;
+        max-width: 1200px;
+        margin: 60px auto;
+        border-radius: 12px;
+      }
+
+      .services-section .section-title {
+        font-size: 32px;
+        margin-bottom: 40px;
+        color: #00abf0;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      .services-section span {
+        color: white;
+      }
+
+      .services-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+      }
+
+      .service-card {
+        background: #0d2842;
+        border-radius: 15px;
+        padding: 50px 40px;
+        width: 300px;
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+        box-shadow: 0 0 15px rgba(0, 255, 204, 0.05);
+        animation: fadeInUp 1s ease forwards;
+        opacity: 0;
+      }
+
+      .service-card i {
+        font-size: 36px;
+        color: #00abf0;
+        margin-bottom: 20px;
+      }
+
+      .service-card h3 {
+        font-size: 20px;
+        color: #ffffff;
+        margin-bottom: 15px;
+      }
+
+      .service-card p {
+        font-size: 15px;
+        color: #b0c4de;
+      }
+
+      .service-card:hover {
+        transform: translateY(-10px) scale(1.03);
+        box-shadow: 0 10px 25px rgba(0, 255, 204, 0.2);
+        background: linear-gradient(145deg, #0a1f33, #112d47);
+      }
+
+      @keyframes fadeInUp {
+        from {
+          transform: translateY(30px);
+          opacity: 0;
+        }
+
+        to {
+          transform: translateY(0px);
+          opacity: 1;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .services-container {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .service-card {
+          width: 90%;
+        }
+      }
+
+      .contact-display {
+        padding: 60px 20px;
+        text-align: center;
+        color: #ffffff;
+        border-radius: 12px;
+        max-width: 800px;
+        margin: 60px auto;
+        box-shadow: 0 0 20px rgba(0, 255, 136, 0.1);
+      }
+
+      #blue {
+        color: #0ea6e2;
+      }
+
+      .contact-display .section-title {
+        font-size: 32px;
+        margin-bottom: 10px;
+        color: #f2f4f5;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      .contact-tagline {
+        font-size: 16px;
+        margin-bottom: 30px;
+        color: #b0c4de;
+      }
+
+      .contact-details {
+        margin-bottom: 30px;
+      }
+
+      .contact-item {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        margin: 10px 0;
+        font-size: 16px;
+        color: #fff;
+      }
+
+      .contact-item i {
+        font-size: 18px;
+        color: #c9dfef;
+      }
+
+      .contact-display span {
+        color: #f2f6f7;
+      }
+
+      .contact-socials {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .contact-socials a {
+        color: #77baea;
+        font-size: 22px;
+        transition: transform 0.3s ease, color 0.3s ease;
+      }
+
+      .contact-socials a:hover {
+        transform: scale(1.2);
+        color: #96bcd6;
+      }
+
+      .footer {
+        background-color: #0d0d0d;
+        color: #fff;
+        padding: 40px 20px 20px;
+      }
+
+      .footer-container {
+        max-width: 1200px;
+        margin: auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 30px;
+      }
+
+      .footer-left h2 {
+        font-size: 24px;
+        margin-bottom: 10px;
+      }
+
+      .footer-links h4,
+      .footer-social h4 {
+        margin-bottom: 10px;
+        font-size: 18px;
+      }
+
+      .footer-links ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .footer-links ul li {
+        margin-bottom: 8px;
+      }
+
+      .footer-links ul li a {
+        text-decoration: none;
+        color: #ccc;
+        transition: color 0.3s ease;
+      }
+
+      .footer-links ul li a:hover {
+        color: #00abf0;
+        text-decoration: underline;
+      }
+
+      .social-icons a {
+        color: #ccc;
+        font-size: 20px;
+        margin-right: 15px;
+        transition: color 0.3s ease;
+      }
+
+      .social-icons a:hover {
+        color: #00abf0;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        margin-top: 30px;
+        font-size: 14px;
+        color: #aaa;
+      }
+
+      @media (max-width: 768px) {
+        .footer-container {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+
+        .social-icons a {
+          margin-right: 10px;
+        }
+      }
+
+      .about-container {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+      }
+
+      .about-container.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .hero-text {
+        opacity: 0;
+        transform: translateY(30px);
+        animation: fadeSlideUp 1s ease forwards;
+        animation-delay: 0.3s;
+      }
+
+      #changing-text::after {
+        content: "|";
+        display: inline-block;
+        margin-left: 3px;
+        animation: blink 1.2s infinite;
+        color: #00abf0;
+      }
+
+      @keyframes fadeSlideUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeScaleIn {
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: translate(-50%, -50%) scale(1);
+          opacity: 0.7;
+        }
+
+        50% {
+          transform: translate(-50%, -50%) scale(1.1);
+          opacity: 0.4;
+        }
+      }
+
+      @keyframes blink {
+        0%,
+        50% {
+          opacity: 1;
+        }
+
+        51%,
+        100% {
+          opacity: 0;
+        }
+      }
+
+      .certificate-card {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+
+      .certificate-card.animate {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .service-card {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+      }
+
+      .service-card.animate {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .project-card {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+      }
+
+      .project-card.animate {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .contact-display {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+      }
+
+      .contact-display.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+     .skills-container{
+      gap:8rem;
+     }
+      
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="container-5">
+        <div class="logo">Portfolio.</div>
+        <nav class="nav-links">
+          <a href="#hero">Home</a>
+          <a href="#about">About</a>
+          <a href="#Skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#certificates">Certificates</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="menu-toggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+    <script>
+      const toggle = document.querySelector(".menu-toggle");
+      const navLinks = document.querySelector(".nav-links");
+      const icon = toggle.querySelector("i");
+
+      toggle.addEventListener("click", () => {
+        navLinks.classList.toggle("open");
+
+        // icon swap
+        if (navLinks.classList.contains("open")) {
+          icon.classList.remove("fa-bars");
+          icon.classList.add("fa-times");
+        } else {
+          icon.classList.remove("fa-times");
+          icon.classList.add("fa-bars");
+        }
+      });
+    </script>
+
+    <section id="hero" class="hero">
+      <div class="hero-text">
+        <h1>Krishna Kumar</h1>
+        <h2>I'm a <span id="changing-text"></span></h2>
+        <p>
+          Aspiring Full-Stack Developer with a passion for building robust and
+          user-friendly web applications. My expertise lies in the MERN stack,
+          data structures, and creating seamless digital experiences from
+          concept to deployment.
+        </p>
+        <a href="KrishnaResume.pdf" class="btn">View CV</a>
+        <a
+          href="KrishnaResume.pdf"
+          download="Krishna_Kumar_Resume.pdf"
+          class="btn"
+          >Download CV</a
+        >
+
+        <div class="socials">
+          <a
+            href="https://www.linkedin.com/in/krishna-kumar-144338258"
+            target="_blank"
+            class="btnsocial"
+            ><i class="fa-brands fa-linkedin"></i
+          ></a>
+          <a href="https://github.com/Krishna231208" target="_blank" class="btnsocial"
+            ><i class="fa-brands fa-github"></i
+          ></a>
+        </div>
+      </div>
+
+      <div class="hero-img">
+        <div class="circle"></div>
+        <img
+          src="kk.png"
+          alt="Krishna Kumar profile picture"
+        />
+      </div>
+    </section>
+
+    <script>
+      const word = "Web Designer";
+      let i = 0;
+      const speed = 150;
+      const textElement = document.getElementById("changing-text");
+
+      function typeOnce() {
+        if (i <= word.length) {
+          textElement.textContent = word.substring(0, i++);
+          setTimeout(typeOnce, speed);
+        }
+      }
+      typeOnce();
+    </script>
+    <section id="about" class="about">
+      <h2>About <span>Me</span></h2>
+      <div class="about-container">
+        <div class="about-img">
+          <img
+            src="kk.png"
+            alt="Krishna Kumar profile picture"
+          />
+        </div>
+
+        <div class="about-content">
+          <h3>Information Technology Student</h3>
+          <p>
+            I am a dedicated B.Tech in Information Technology student at
+            <strong>Rajkiya Engineering College, Banda</strong>, with a strong
+            foundation in software development and system administration. My
+            project work with the <strong>MERN stack</strong> and my
+            <strong>RHCSA certification</strong> demonstrate my commitment to
+            mastering both frontend and backend technologies. I am passionate
+            about competitive programming, exploring new web frameworks, and
+            solving complex problems with clean, efficient code.
+          </p>
+        </div>
+      </div>
+    </section>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const aboutContainer = document.querySelector(".about-container");
+
+        const observer = new IntersectionObserver(
+          ([entry]) => {
+            if (entry.isIntersecting) {
+              aboutContainer.classList.add("active");
+              observer.unobserve(aboutContainer); // animate once
+            }
+          },
+          {
+            threshold: 0.3,
+          } // trigger when 30% visible
+        );
+
+        observer.observe(aboutContainer);
+      });
+    </script>
+
+    <section id="Skills" class="skills">
+  <h2 class="section-title">My <span>Skills</span></h2>
+  <div class="skills-container">
+    <!-- <div class="one"> -->
+      <div class="skill-category">
+        <h3><i class="fas fa-code"></i> Languages</h3>
+        <ul>
+          <li>Java</li>
+          <li>JavaScript</li>
+          <li>C</li>
+        </ul>
+      </div>
+
+      <div class="skill-category">
+        <h3><i class="fas fa-desktop"></i> Frontend</h3>
+        <ul>
+          <li>React.js</li>
+          <li>HTML5 & CSS3</li>
+          <li>Tailwind CSS</li>
+        </ul>
+      </div>
+      <div class="skill-category">
+        <h3><i class="fas fa-server"></i> Backend</h3>
+        <ul>
+          <li>Springboot</li>
+          <li>Node.js</li>
+          <li>Express.js</li>
+        </ul>
+      </div>
+    <!-- </div>
+    <div class="two"> -->
+      <div class="skill-category">
+        <h3><i class="fas fa-database"></i> Databases</h3>
+        <ul>
+          <li>MongoDB</li>
+          <li>MySQL</li>
+        </ul>
+      </div>
+      <div class="skill-category">
+        <h3><i class="fas fa-cogs"></i> Tools & Concepts</h3>
+        <ul>
+          <li>Data Structures & Algorithms</li>
+          <li>OOP</li>
+        </ul>
+      </div>
+      <div class="skill-category">
+        <h3><i class="fab fa-linux"></i> Operating Systems</h3>
+        <ul>
+          <li>Linux (RHEL)</li>
+          <li>Windows</li>
+        </ul>
+      </div>
+    <!-- </div> -->
+  </div>
+</section>
+
+    <section id="projects">
+      <h2 class="section-title">My Projects</h2>
+      <div class="projects-container">
+        <div class="project-card">
+          <i class="fas fa-calendar-alt"></i>
+          <h3>MyTurn Appointment Booking Platform</h3>
+          <p>
+            A secure MERN application with role-based dashboards for users,
+            doctors, and admins. Implemented dynamic search, real-time
+            appointment management, and Cloudinary image uploads.
+          </p>
+          <a
+            href="https://www.linkedin.com/posts/krishna-kumar-144338258_webdev-softwareengineering-mernstack-activity-7374039693170163714-mxco?utm_source=share&utm_medium=member_desktop&rcm=ACoAAD9ozcQBHYV9jMpFqX4hR3JZ72K8_E9rQCE"
+            target="_blank"
+            >View Project →</a
+          >
+        </div>
+        <div class="project-card">
+          <i class="fas fa-shopping-cart"></i>
+          <h3>Full-Stack MERN eCommerce Website</h3>
+          <p>
+            A complete eCommerce platform featuring a responsive UI, RESTful API
+            backend, and a secure admin panel for full CRUD functionality.
+            Implemented JWT-based authentication and Multer for image handling.
+          </p>
+          <a
+            href="https://www.linkedin.com/posts/krishna-kumar-144338258_mernstack-reactjs-nodejs-activity-7373324809772048384-6P5C?utm_source=share&utm_medium=member_desktop&rcm=ACoAAD9ozcQBHYV9jMpFqX4hR3JZ72K8_E9rQCE"
+            target="_blank"
+            >View Project →</a
+          >
+        </div>
+        <!-- <div class="project-card">
+                <i class="fas fa-newspaper"></i>
+                <h3>Online News Application</h3>
+                <p>A React.js web app delivering real-time news via NewsAPI. Implemented categorized content, search, pagination, lazy loading for 30% faster loads, and light/dark theme support.</p>
+                <a href="#" target="_blank">View Project →</a>
+            </div> -->
+      </div>
+    </section>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const projectCards = document.querySelectorAll(".project-card");
+
+        const observerOptions = {
+          root: null,
+          rootMargin: "0px",
+          threshold: 0.1,
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("animate");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, observerOptions);
+
+        projectCards.forEach((card) => observer.observe(card));
+      });
+    </script>
+
+    <section class="certificate-section" id="certificates">
+      <div class="container">
+        <h2 class="section-title">Certifications</h2>
+        <div class="certificates-grid">
+          <a href="https://www.linkedin.com/posts/krishna-kumar-144338258_rhcsa-redhat-linux-activity-7257664527104696321-d3d2?utm_source=share&utm_medium=member_desktop&rcm=ACoAAD9ozcQBHYV9jMpFqX4hR3JZ72K8_E9rQCE" target="_blank" class="certificate-card">
+            <img src="redHat.png" alt="RHCSA Certification Logo" />
+            <div class="certificate-info">
+              <h3>Red Hat Certified System Administrator (RHCSA)</h3>
+              <p>
+                Completed RH199 covering RHEL 9.3 system administration tasks.
+              </p>
+              <span class="date">Issued: Oct 2024</span>
+            </div>
+          </a>
+          <a href="https://www.linkedin.com/posts/krishna-kumar-144338258_ntpc-rihand-certificate-activity-7365690850397360129-gVza?utm_source=share&utm_medium=member_desktop&rcm=ACoAAD9ozcQBHYV9jMpFqX4hR3JZ72K8_E9rQCE" target="_blank" class="certificate-card">
+            <img src="ntpc.png" alt="RHCSA Certification Logo" />
+            <div class="certificate-info">
+              <h3>Summer Internship | Information Technology</h3>
+              <p>
+                At NTPC Limited, created a data automation tool and a Power BI
+                dashboard to drive data-driven decision-making.
+              </p>
+              <span class="date">June 2025 – July 2025</span>
+            </div>
+          </a>
+          <a href="https://www.linkedin.com/posts/krishna-kumar-144338258_oasisinfobyte-java-activity-7064813020979314688-nieh?utm_source=share&utm_medium=member_desktop&rcm=ACoAAD9ozcQBHYV9jMpFqX4hR3JZ72K8_E9rQCE" target="_blank" class="certificate-card">
+            <img src="infobyte.png" alt="RHCSA Certification Logo" />
+           <div class="certificate-info">
+    <h3>Java Development Internship</h3>
+    <p>Successfully completed a 1-month internship in Java Development with Oasis Infobyte, gaining practical experience and skills.</p>
+    <span class="date">Issued: May 2023</span>
+</div>
+          </a>
+          <!-- <a href="#" target="_blank" class="certificate-card">
+            <img src="spi.png" alt="RHCSA Certification Logo" />
+            <div class="certificate-info">
+              <h3>Red Hat Certified System Administrator (RHCSA)</h3>
+              <p>
+                Completed RH199 covering RHEL 9.3 system administration tasks.
+              </p>
+              <span class="date">Issued: Oct 2024</span>
+            </div>
+          </a> -->
+        </div>
+      </div>
+    </section>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const certificates = document.querySelectorAll(".certificate-card");
+
+        const observerOptions = {
+          root: null,
+          rootMargin: "0px",
+          threshold: 0.1,
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("animate");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, observerOptions);
+
+        certificates.forEach((card) => observer.observe(card));
+      });
+    </script>
+
+    <section class="services-section" id="services">
+      <h2 class="section-title">My <span>Services</span></h2>
+      <div class="services-container">
+        <div class="service-card">
+          <i class="fas fa-code"></i>
+          <h3>Full-Stack Development</h3>
+          <p>
+            I build end-to-end web applications using the MERN stack (MongoDB,
+            Express.js, React, Node.js), delivering a seamless experience from
+            server to client.
+          </p>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-cogs"></i>
+          <h3>Backend & API Development</h3>
+          <p>
+            I design and implement robust, scalable RESTful APIs using Node.js
+            ,Express and springboot, ensuring secure and efficient data communication for
+            your applications.
+          </p>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-layer-group"></i>
+          <h3>Database Management</h3>
+          <p>
+            Proficient in both SQL (MySQL) and NoSQL (MongoDB) databases, I can
+            design effective data models and manage data storage for optimal
+            performance.
+          </p>
+        </div>
+      </div>
+    </section>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const serviceCards = document.querySelectorAll(".service-card");
+
+        const observerOptions = {
+          root: null,
+          rootMargin: "0px",
+          threshold: 0.1,
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("animate");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, observerOptions);
+
+        serviceCards.forEach((card) => observer.observe(card));
+      });
+    </script>
+
+    <section class="contact-display" id="contact">
+      <h2 class="section-title"><span id="blue">Contact</span> Me</h2>
+      <p class="contact-tagline">
+        I'm seeking new opportunities and collaborations. Let's connect!
+      </p>
+
+      <div class="contact-details">
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <span>krishnanand231208@gmail.com</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <span>+91 63939 01968</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>Uttar Pradesh, India</span>
+        </div>
+      </div>
+
+      <div class="contact-socials">
+        <a
+          href="https://www.linkedin.com/in/krishna-kumar-144338258"
+          target="_blank"
+          ><i class="fab fa-linkedin"></i
+        ></a>
+        <a href="https://github.com" target="_blank"
+          ><i class="fab fa-github"></i
+        ></a>
+      </div>
+    </section>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const contactSection = document.getElementById("contact");
+
+        const observer = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.1,
+          }
+        );
+
+        observer.observe(contactSection);
+      });
+    </script>
+
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-left">
+          <h2>Krishna Kumar</h2>
+          <p>
+            Thanks for visiting my portfolio. Let's build something great
+            together!
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#Skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#certificates">Certificates</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-social">
+          <h4>Follow Me</h4>
+          <div class="social-icons">
+            <a href="https://github.com" target="_blank"
+              ><i class="fab fa-github"></i
+            ></a>
+            <a
+              href="https://www.linkedin.com/in/krishna-kumar-144338258"
+              target="_blank"
+              ><i class="fab fa-linkedin"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 Krishna Kumar. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>
